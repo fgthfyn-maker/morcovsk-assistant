@@ -1,0 +1,126 @@
+
+import React, { useState } from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  TouchableOpacity,
+  TextInput,
+  StatusBar,
+} from 'react-native';
+
+export default function App() {
+  const [tickets, setTickets] = useState('2');
+  const [running, setRunning] = useState(false);
+
+  return (
+    <View style={styles.container}>
+      <StatusBar barStyle="light-content" />
+
+      <Text style={styles.logo}>MORCOVSK</Text>
+      <Text style={styles.subtitle}>OZON ASSISTANT</Text>
+
+      <View style={styles.card}>
+        <Text style={styles.cardTitle}>Покупка билетов</Text>
+        <Text style={styles.description}>
+          Автоматизация участия в розыгрышах
+        </Text>
+
+        <Text style={styles.label}>Количество билетов</Text>
+
+        <TextInput
+          style={styles.input}
+          keyboardType="numeric"
+          value={tickets}
+          onChangeText={setTickets}
+        />
+
+        <TouchableOpacity
+          style={styles.button}
+          onPress={() => setRunning(!running)}
+        >
+          <Text style={styles.buttonText}>
+            {running ? 'ОСТАНОВИТЬ' : 'НАЧАТЬ'}
+          </Text>
+        </TouchableOpacity>
+
+        <Text style={styles.status}>
+          Статус: {running ? 'Запущено' : 'Ожидание'}
+        </Text>
+      </View>
+
+      <Text style={styles.footer}>
+        MORCOVSK ASSISTANT v1.0
+      </Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#101114',
+    justifyContent: 'center',
+    padding: 24,
+  },
+  logo: {
+    color: '#ffffff',
+    fontSize: 32,
+    fontWeight: 'bold',
+    textAlign: 'center',
+  },
+  subtitle: {
+    color: '#888888',
+    textAlign: 'center',
+    letterSpacing: 4,
+    marginBottom: 40,
+  },
+  card: {
+    backgroundColor: '#1d1f24',
+    borderRadius: 20,
+    padding: 24,
+  },
+  cardTitle: {
+    color: '#ffffff',
+    fontSize: 22,
+    fontWeight: 'bold',
+  },
+  description: {
+    color: '#999999',
+    marginTop: 8,
+    marginBottom: 30,
+  },
+  label: {
+    color: '#cccccc',
+    marginBottom: 10,
+  },
+  input: {
+    backgroundColor: '#2a2c32',
+    color: '#ffffff',
+    fontSize: 24,
+    padding: 15,
+    borderRadius: 12,
+    marginBottom: 20,
+  },
+  button: {
+    backgroundColor: '#006eff',
+    padding: 18,
+    borderRadius: 12,
+    alignItems: 'center',
+  },
+  buttonText: {
+    color: '#ffffff',
+    fontSize: 16,
+    fontWeight: 'bold',
+  },
+  status: {
+    color: '#aaaaaa',
+    textAlign: 'center',
+    marginTop: 20,
+  },
+  footer: {
+    color: '#555555',
+    textAlign: 'center',
+    marginTop: 30,
+  },
+});
