@@ -16,7 +16,6 @@ export default function App() {
   return (
     <View style={styles.container}>
       <StatusBar barStyle="light-content" />
-
       <Text style={styles.logo}>MORCOVSK</Text>
       <Text style={styles.subtitle}>OZON ASSISTANT</Text>
 
@@ -32,7 +31,7 @@ export default function App() {
           style={styles.input}
           keyboardType="numeric"
           value={tickets}
-          onChangeText={setTickets}
+          onChangeText={(text) => setTickets(text.replace(/[^0-9]/g, '').slice(0, 4))}
         />
 
         <TouchableOpacity
