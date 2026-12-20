@@ -2,11 +2,15 @@
   "license": "0BSD",
   "main": "index.js",
   "dependencies": {
+    "@expo/vector-icons": "^15.0.2",
     "expo": "~56.0.24",
+    "expo-document-picker": "~56.0.4",
+    "expo-file-system": "~56.0.11",
+    "expo-pdf-text-extract": "^1.1.0",
     "expo-status-bar": "~56.0.4",
+    "pdfjs-dist": "^6.5.438",
     "react": "19.2.3",
     "react-native": "0.85.3",
-    "@expo/vector-icons": "^15.0.2",
     "react-native-paper": "4.9.2"
   },
   "scripts": {

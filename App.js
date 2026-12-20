@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import {
   View,
@@ -8,19 +7,40 @@ import {
   TextInput,
   StatusBar,
 } from 'react-native';
+import * as DocumentPicker from 'expo-document-picker';
+
+import * as FileSystem from 'expo-file-system';
 
 export default function App() {
   const [tickets, setTickets] = useState('2');
   const [running, setRunning] = useState(false);
+  const [pdfFile, setPdfFile] = useState(null);
+
+  const pickPDF = async () => {
+    try {
+      const result = await DocumentPicker.getDocumentAsync({
+        type: 'application/pdf',
+        copyToCacheDirectory: true,
+      });
+
+      if (!result.canceled) {
+        setPdfFile(result.assets[0]);
+      }
+    } catch (error) {
+      console.log('Ошибка выбора PDF:', error);
+    }
+  };
 
   return (
     <View style={styles.container}>
       <StatusBar barStyle="light-content" />
+
       <Text style={styles.logo}>MORCOVSK</Text>
       <Text style={styles.subtitle}>OZON ASSISTANT</Text>
 
       <View style={styles.card}>
         <Text style={styles.cardTitle}>Покупка билетов</Text>
+
         <Text style={styles.description}>
           Автоматизация участия в розыгрышах
         </Text>
@@ -31,8 +51,18 @@ export default function App() {
           style={styles.input}
           keyboardType="numeric"
           value={tickets}
-          onChangeText={(text) => setTickets(text.replace(/[^0-9]/g, '').slice(0, 4))}
+          onChangeText={(text) =>
+            setTickets(text.replace(/[^0-9]/g, '').slice(0, 4))
+          }
         />
+
+        <TouchableOpacity style={styles.button} onPress={pickPDF}>
+          <Text style={styles.buttonText}>ВЫБРАТЬ PDF</Text>
+        </TouchableOpacity>
+
+        <Text style={styles.status}>
+          {pdfFile ? `Файл: ${pdfFile.name}` : 'PDF-файл не выбран'}
+        </Text>
 
         <TouchableOpacity
           style={styles.button}
@@ -106,6 +136,7 @@ const styles = StyleSheet.create({
     padding: 18,
     borderRadius: 12,
     alignItems: 'center',
+    marginTop: 10,
   },
   buttonText: {
     color: '#ffffff',
